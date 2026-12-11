@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Clock, Mail, MapPin, Menu as MenuIcon, Phone, X } from "lucide-react";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 
 import galleryCity from "@/assets/gallery-city.jpg";
 import galleryController from "@/assets/gallery-controller.jpg";
@@ -12,6 +12,7 @@ import heroArt from "@/assets/hero-neon.jpg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { installAnchorScroll } from "@/lib/anchor-scroll";
 import { PACKAGES, ZONES, formatPrice, packagePrice, visitPrice, type ZoneId } from "@/lib/club";
 import { cn } from "@/lib/utils";
 
@@ -85,6 +86,8 @@ const MENU = [
 const HOUR_OPTIONS = [1, 2, 3, 4, 5, 8];
 
 function Index() {
+  useEffect(() => installAnchorScroll(), []);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteNav />
@@ -413,16 +416,16 @@ function Booking() {
         ) : (
           <form onSubmit={onSubmit} className="grid gap-5 rounded-2xl border border-border bg-card p-6 sm:grid-cols-2 sm:p-8">
             <div className="grid gap-2">
-              <Label htmlFor="name">Name</Label>
-              <Input id="name" name="name" required maxLength={80} placeholder="Player One" className={fieldClass} />
+              <Label htmlFor="book-name">Name</Label>
+              <Input id="book-name" name="name" required maxLength={80} placeholder="Player One" className={fieldClass} />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="phone">Phone</Label>
-              <Input id="phone" name="phone" type="tel" required maxLength={30} placeholder="+1 555 010 2424" className={fieldClass} />
+              <Label htmlFor="book-phone">Phone</Label>
+              <Input id="book-phone" name="phone" type="tel" required maxLength={30} placeholder="+1 555 010 2424" className={fieldClass} />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="zone">Zone</Label>
-              <select id="zone" value={zoneId} onChange={(e) => setZoneId(e.target.value as ZoneId)} className={fieldClass}>
+              <Label htmlFor="book-zone">Zone</Label>
+              <select id="book-zone" value={zoneId} onChange={(e) => setZoneId(e.target.value as ZoneId)} className={fieldClass}>
                 {ZONES.map((z) => (
                   <option key={z.id} value={z.id}>
                     {z.name} — {formatPrice(z.hourly)}/hour
@@ -431,8 +434,8 @@ function Booking() {
               </select>
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="hours">How long</Label>
-              <select id="hours" value={hours} onChange={(e) => setHours(Number(e.target.value))} className={fieldClass}>
+              <Label htmlFor="book-hours">How long</Label>
+              <select id="book-hours" value={hours} onChange={(e) => setHours(Number(e.target.value))} className={fieldClass}>
                 {HOUR_OPTIONS.map((h) => (
                   <option key={h} value={h}>
                     {h === 8 ? "All-night (8 hours)" : `${h} ${h === 1 ? "hour" : "hours"}`}
@@ -441,12 +444,12 @@ function Booking() {
               </select>
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="date">Date</Label>
-              <Input id="date" name="date" type="date" required className={fieldClass} />
+              <Label htmlFor="book-date">Date</Label>
+              <Input id="book-date" name="date" type="date" required className={fieldClass} />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="time">Start time</Label>
-              <Input id="time" name="time" type="time" required className={fieldClass} />
+              <Label htmlFor="book-time">Start time</Label>
+              <Input id="book-time" name="time" type="time" required className={fieldClass} />
             </div>
             <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5 sm:col-span-2">
               <p className="text-sm text-muted-foreground">

@@ -33,3 +33,5 @@ use the editor.
 
 - Club data (zones, specs, hourly rates, packages) and price maths live in `src/lib/club.ts`; pages read from it and never hardcode prices. Why: one place to change a price, covered by `src/test/pricing.test.ts`.
 - The site is dark-only; colors, glows and fonts are tokens/utilities in `src/styles.css`. Why: keeps the neon look consistent.
+- Section ids (`home`, `pcs`, `prices`, `book`, `menu`, `hours`, `contact`) are navigation targets and must be unique; form field ids are prefixed (`book-*`). Why: a duplicate id sends a menu link to the wrong place.
+- In-page link scrolling offset and post-scroll correction live in `src/lib/anchor-scroll.ts`. Why: one place handles the sticky header height.
