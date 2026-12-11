@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Club data (zones, specs, hourly rates, packages) and price maths live in `src/lib/club.ts`; pages read from it and never hardcode prices. Why: one place to change a price, covered by `src/test/pricing.test.ts`.
+- The site is dark-only; colors, glows and fonts are tokens/utilities in `src/styles.css`. Why: keeps the neon look consistent.
