@@ -142,3 +142,56 @@ export function formatDuration(hours: number): string {
   const whole = Math.floor(hours);
   return hours % 1 ? `${whole} h 30 min` : `${whole} h`;
 }
+
+/* ---------- Food & drinks menu (placeholder items and prices) ---------- */
+
+export type MenuIcon =
+  | "energy" | "soda" | "coffee" | "water"
+  | "chips" | "sandwich" | "pizza" | "noodles"
+  | "gamer" | "duo" | "night";
+
+export interface MenuItem {
+  name: string;
+  price: number;
+  icon: MenuIcon;
+  /** What's inside, for combos. */
+  note?: string;
+}
+
+export interface MenuCategory {
+  id: string;
+  name: string;
+  items: MenuItem[];
+}
+
+export const MENU: MenuCategory[] = [
+  {
+    id: "drinks",
+    name: "Drinks",
+    items: [
+      { name: "Energy drink", price: 3, icon: "energy" },
+      { name: "Soda", price: 2, icon: "soda" },
+      { name: "Iced coffee", price: 3.5, icon: "coffee" },
+      { name: "Water", price: 1.5, icon: "water" },
+    ],
+  },
+  {
+    id: "snacks",
+    name: "Snacks",
+    items: [
+      { name: "Chips", price: 2.5, icon: "chips" },
+      { name: "Toasted sandwich", price: 5, icon: "sandwich" },
+      { name: "Pizza slice", price: 4, icon: "pizza" },
+      { name: "Cup noodles", price: 4.5, icon: "noodles" },
+    ],
+  },
+  {
+    id: "combos",
+    name: "Combos",
+    items: [
+      { name: "Gamer Set", price: 5, icon: "gamer", note: "Energy drink + chips" },
+      { name: "Pizza Break", price: 5.5, icon: "duo", note: "Soda + pizza slice" },
+      { name: "Night Owl", price: 7.5, icon: "night", note: "Iced coffee + cup noodles" },
+    ],
+  },
+];

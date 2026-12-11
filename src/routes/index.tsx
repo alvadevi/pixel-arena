@@ -1,5 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Clock, Mail, MapPin, Menu as MenuIcon, Phone, X } from "lucide-react";
+import {
+  Check,
+  Clock,
+  Facebook,
+  Instagram,
+  Mail,
+  MapPin,
+  Menu as MenuIcon,
+  Moon,
+  Phone,
+  Twitch,
+  X,
+  Youtube,
+} from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 
 import galleryCity from "@/assets/gallery-city.jpg";
@@ -10,6 +23,8 @@ import galleryRig from "@/assets/gallery-rig.jpg";
 import gallerySquad from "@/assets/gallery-squad.jpg";
 import heroArt from "@/assets/hero-neon.jpg";
 import { Button } from "@/components/ui/button";
+import { ContactForm } from "@/components/ContactForm";
+import { MenuTabs } from "@/components/MenuTabs";
 import { SeatBooking } from "@/components/SeatBooking";
 import { installAnchorScroll } from "@/lib/anchor-scroll";
 import { PACKAGES, ZONES, formatPrice, packagePrice } from "@/lib/club";
@@ -52,34 +67,18 @@ const GALLERY = [
   { src: galleryRig, alt: "Gaming PC tower with glowing cooling loops" },
 ];
 
-const MENU = [
-  {
-    title: "Drinks",
-    items: [
-      { name: "Energy drink", price: 3 },
-      { name: "Iced coffee", price: 3.5 },
-      { name: "Soda / sparkling water", price: 2 },
-      { name: "Bubble tea", price: 4.5 },
-    ],
-  },
-  {
-    title: "Snacks",
-    items: [
-      { name: "Loaded nachos", price: 6 },
-      { name: "Chips & dip", price: 3 },
-      { name: "Popcorn bucket", price: 3.5 },
-      { name: "Chocolate bar", price: 1.5 },
-    ],
-  },
-  {
-    title: "Hot food",
-    items: [
-      { name: "Pizza slice", price: 4 },
-      { name: "Chicken bites", price: 6.5 },
-      { name: "Cheese toastie", price: 5 },
-      { name: "Ramen cup", price: 4.5 },
-    ],
-  },
+const CONTACT = {
+  address: "42 Neon Street, Downtown",
+  phone: "+1 (555) 010-2424",
+  phoneHref: "tel:+15550102424",
+  email: "hello@pixelarena.example",
+};
+
+const SOCIALS = [
+  { label: "Instagram", icon: Instagram, href: "https://instagram.com" },
+  { label: "Facebook", icon: Facebook, href: "https://facebook.com" },
+  { label: "YouTube", icon: Youtube, href: "https://youtube.com" },
+  { label: "Twitch", icon: Twitch, href: "https://twitch.tv" },
 ];
 
 function Index() {
@@ -98,9 +97,7 @@ function Index() {
         <Hours />
         <Contact />
       </main>
-      <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
-        © {new Date().getFullYear()} Pixel Arena. Open 24/7.
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
@@ -395,51 +392,51 @@ function Booking() {
 function FoodMenu() {
   return (
     <Section id="menu" eyebrow="Menu" title="Fuel up">
-      <div className="grid gap-6 md:grid-cols-3">
-        {MENU.map((group) => (
-          <div key={group.title} className="rounded-2xl border border-border bg-card p-6">
-            <h3 className="font-display text-lg font-bold uppercase text-neon">{group.title}</h3>
-            <ul className="mt-4 space-y-3 text-sm">
-              {group.items.map((item) => (
-                <li key={item.name} className="flex items-baseline gap-3">
-                  <span className="font-medium">{item.name}</span>
-                  <span className="flex-1 border-b border-dashed border-border" aria-hidden />
-                  <span className="font-display font-bold">{formatPrice(item.price)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
+      <MenuTabs />
     </Section>
   );
 }
 
 function Hours() {
+  const night = PACKAGES.find((p) => p.id === "night");
+  const cheapest = ZONES[0];
   return (
     <Section id="hours" eyebrow="Hours" title="We never close" className="bg-grid">
       <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
         <div className="flex flex-col items-center justify-center rounded-2xl border bg-card p-10 text-center glow-purple">
-          <Clock className="size-8 text-neon" />
-          <p className="mt-4 font-display text-7xl font-black text-gradient-neon sm:text-8xl">24/7</p>
-          <p className="mt-3 text-sm font-semibold uppercase tracking-widest text-muted-foreground">
-            Every day, all year
+          <p className="inline-flex items-center gap-2 rounded-full bg-neon px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-neon-foreground glow-cyan">
+            <span className="size-2 animate-pulse rounded-full bg-neon-foreground" /> Open now
+          </p>
+          <p className="mt-5 font-display text-7xl font-black text-gradient-neon sm:text-8xl">24/7</p>
+          <p className="mt-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+            <Clock className="size-4 text-neon" /> Every day, all year
           </p>
         </div>
-        <dl className="divide-y divide-border rounded-2xl border border-border bg-card px-6 text-sm">
-          {[
-            ["Gaming floor", "Monday – Sunday, 24 hours"],
-            ["All-night package", "11:00 pm – 7:00 am"],
-            ["Hot food kitchen", "10:00 am – 2:00 am"],
-            ["Drinks & snacks", "Always available"],
-            ["Staff on site", "Around the clock"],
-          ].map(([label, value]) => (
-            <div key={label} className="flex flex-wrap items-center justify-between gap-2 py-4">
-              <dt className="font-semibold">{label}</dt>
-              <dd className="text-muted-foreground">{value}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="grid content-start gap-4">
+          <dl className="divide-y divide-border rounded-2xl border border-border bg-card px-6 text-sm">
+            {[
+              ["Gaming floor", "Monday – Sunday, 24 hours"],
+              ["Hot food kitchen", "10:00 am – 2:00 am"],
+              ["Drinks & snacks", "Always available"],
+              ["Staff on site", "Around the clock"],
+            ].map(([label, value]) => (
+              <div key={label} className="flex flex-wrap items-center justify-between gap-2 py-4">
+                <dt className="font-semibold">{label}</dt>
+                <dd className="text-muted-foreground">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          {night && cheapest && (
+            <p className="flex items-start gap-3 rounded-2xl border border-primary/50 bg-card/70 p-5 text-sm text-muted-foreground">
+              <Moon className="mt-0.5 size-5 shrink-0 text-primary" />
+              <span>
+                <span className="font-semibold text-foreground">Night rates:</span> play {night.hours} hours
+                between 11:00 pm and 7:00 am with the {night.name} package and save{" "}
+                {Math.round(night.discount * 100)}% — from {formatPrice(packagePrice(cheapest, night))}.
+              </span>
+            </p>
+          )}
+        </div>
       </div>
     </Section>
   );
@@ -447,27 +444,103 @@ function Hours() {
 
 function Contact() {
   const items = [
-    { icon: MapPin, label: "Address", value: "42 Neon Street, Downtown", href: undefined },
-    { icon: Phone, label: "Phone", value: "+1 (555) 010-2424", href: "tel:+15550102424" },
-    { icon: Mail, label: "Email", value: "hello@pixelarena.example", href: "mailto:hello@pixelarena.example" },
+    { icon: MapPin, label: "Address", value: CONTACT.address, href: undefined },
+    { icon: Phone, label: "Phone", value: CONTACT.phone, href: CONTACT.phoneHref },
+    { icon: Mail, label: "Email", value: CONTACT.email, href: `mailto:${CONTACT.email}` },
   ];
   return (
     <Section id="contact" eyebrow="Contact" title="Find us">
-      <div className="grid gap-6 md:grid-cols-3">
-        {items.map(({ icon: Icon, label, value, href }) => (
-          <div key={label} className="rounded-2xl border border-border bg-card p-6 transition-all hover:glow-cyan">
-            <Icon className="size-6 text-neon" />
-            <p className="mt-4 text-xs font-bold uppercase tracking-widest text-muted-foreground">{label}</p>
-            {href ? (
-              <a href={href} className="mt-1 block break-words text-lg font-semibold hover:text-neon">
-                {value}
-              </a>
-            ) : (
-              <p className="mt-1 text-lg font-semibold">{value}</p>
-            )}
-          </div>
-        ))}
+      <div className="grid gap-6 lg:grid-cols-[1fr_1.3fr]">
+        <div className="grid content-start gap-4">
+          {items.map(({ icon: Icon, label, value, href }) => (
+            <div key={label} className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 transition-all hover:glow-cyan">
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl border bg-background text-neon glow-purple">
+                <Icon className="size-5" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">{label}</p>
+                {href ? (
+                  <a href={href} className="block break-words font-semibold hover:text-neon">
+                    {value}
+                  </a>
+                ) : (
+                  <p className="font-semibold">{value}</p>
+                )}
+              </div>
+            </div>
+          ))}
+          <SocialLinks className="pt-2" />
+        </div>
+        <ContactForm />
       </div>
     </Section>
+  );
+}
+
+function SocialLinks({ className }: { className?: string }) {
+  return (
+    <ul className={cn("flex flex-wrap gap-3", className)} aria-label="Social media">
+      {SOCIALS.map(({ label, icon: Icon, href }) => (
+        <li key={label}>
+          <a
+            href={href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={label}
+            className="grid size-11 place-items-center rounded-full border border-border bg-card text-muted-foreground transition-all hover:text-neon hover:glow-cyan"
+          >
+            <Icon className="size-5" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function SiteFooter() {
+  return (
+    <footer className="border-t border-border bg-card/40">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <Logo />
+          <p className="mt-4 max-w-xs text-sm text-muted-foreground">
+            Open 24/7. Top PCs. Zero lag. Your seat is waiting.
+          </p>
+          <SocialLinks className="mt-5" />
+        </div>
+        <nav aria-label="Footer">
+          <p className="font-display text-xs font-bold uppercase tracking-widest text-neon">Explore</p>
+          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
+            {NAV.map((item) => (
+              <li key={item.href}>
+                <a href={item.href} className="text-muted-foreground transition-colors hover:text-neon">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div>
+          <p className="font-display text-xs font-bold uppercase tracking-widest text-neon">Visit</p>
+          <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+            <li>{CONTACT.address}</li>
+            <li>
+              <a href={CONTACT.phoneHref} className="hover:text-neon">
+                {CONTACT.phone}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${CONTACT.email}`} className="break-words hover:text-neon">
+                {CONTACT.email}
+              </a>
+            </li>
+            <li className="font-semibold text-foreground">Open 24/7</li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-border py-5 text-center text-xs text-muted-foreground">
+        © {new Date().getFullYear()} Pixel Arena. All rights reserved.
+      </div>
+    </footer>
   );
 }
