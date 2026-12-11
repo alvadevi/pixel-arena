@@ -21,12 +21,16 @@ import galleryGamer from "@/assets/gallery-gamer.jpg";
 import galleryKeyboard from "@/assets/gallery-keyboard.jpg";
 import galleryRig from "@/assets/gallery-rig.jpg";
 import gallerySquad from "@/assets/gallery-squad.jpg";
+import decoGamers from "@/assets/deco-gamers.webp";
+import decoHeadset from "@/assets/deco-headset.webp";
+import decoSkyline from "@/assets/deco-skyline.webp";
 import heroArt from "@/assets/hero-neon.jpg";
 import { Button } from "@/components/ui/button";
 import { ContactForm } from "@/components/ContactForm";
 import { MenuTabs } from "@/components/MenuTabs";
 import { SeatBooking } from "@/components/SeatBooking";
 import { installAnchorScroll } from "@/lib/anchor-scroll";
+import { installScrollReveal } from "@/lib/scroll-reveal";
 import { PACKAGES, ZONES, formatPrice, packagePrice } from "@/lib/club";
 import { cn } from "@/lib/utils";
 
@@ -83,6 +87,7 @@ const SOCIALS = [
 
 function Index() {
   useEffect(() => installAnchorScroll(), []);
+  useEffect(() => installScrollReveal(), []);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -90,10 +95,13 @@ function Index() {
       <main>
         <Hero />
         <Gallery />
+        <ArtDivider src={decoSkyline} width={1600} height={580} />
         <Pcs />
         <Prices />
+        <ArtDivider src={decoGamers} width={1600} height={375} />
         <Booking />
         <FoodMenu />
+        <ArtDivider src={decoSkyline} width={1600} height={580} flip />
         <Hours />
         <Contact />
       </main>
@@ -177,6 +185,18 @@ function Hero() {
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background via-background/75 to-background/20" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-background to-transparent" />
+      <div
+        aria-hidden
+        className="float-slow pointer-events-none absolute right-[3%] top-1/2 -z-10 -mt-48 hidden w-96 md:block xl:right-[8%] xl:w-[28rem]"
+      >
+        <img
+          src={decoHeadset}
+          alt=""
+          width={640}
+          height={640}
+          className="size-full opacity-90 mix-blend-screen"
+        />
+      </div>
       <div className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-6xl flex-col justify-center px-4 py-20 sm:px-6">
         <p className="mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-neon/50 bg-background/60 px-3 py-1 text-xs font-bold uppercase tracking-widest text-neon glow-cyan">
           <span className="size-2 animate-pulse rounded-full bg-neon" /> Open now · 24/7
@@ -215,7 +235,7 @@ function Section({
 }) {
   return (
     <section id={id} className={cn("py-16 sm:py-24", className)}>
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div data-reveal className="mx-auto max-w-6xl px-4 sm:px-6">
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-neon">{eyebrow}</p>
         <h2 className="mt-3 font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">
           {title}
@@ -223,6 +243,41 @@ function Section({
         <div className="mt-10">{children}</div>
       </div>
     </section>
+  );
+}
+
+/** Decorative illustration band between sections. Fixed height, so it never shifts the layout. */
+function ArtDivider({
+  src,
+  width,
+  height,
+  flip,
+}: {
+  src: string;
+  width: number;
+  height: number;
+  flip?: boolean;
+}) {
+  return (
+    <div
+      aria-hidden
+      className="art-haze pointer-events-none relative h-32 overflow-hidden border-b border-neon/30 sm:h-48 lg:h-60"
+    >
+      <div data-reveal className="art-fade mx-auto h-full max-w-6xl">
+        <img
+          src={src}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          width={width}
+          height={height}
+          className={cn(
+            "art-drift size-full object-cover object-bottom opacity-80 mix-blend-screen",
+            flip && "-scale-x-100",
+          )}
+        />
+      </div>
+    </div>
   );
 }
 
