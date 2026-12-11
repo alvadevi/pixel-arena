@@ -93,3 +93,52 @@ export function visitPrice(zone: Zone, hours: number): number {
 export function formatPrice(n: number): string {
   return Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`;
 }
+
+/* ---------- Seat map & session times ---------- */
+
+export interface Seat {
+  number: number;
+  zoneId: ZoneId;
+  /** Already taken when the page loads (placeholder data). */
+  booked: boolean;
+}
+
+/** How many PCs each zone has; seats are numbered in this order. */
+export const ZONE_SEAT_COUNT: Record<ZoneId, number> = { basic: 12, premium: 8, vip: 4 };
+
+const INITIALLY_BOOKED = new Set([3, 7, 8, 15, 18, 22]);
+
+export const SEATS: Seat[] = ZONES.flatMap((zone) =>
+  Array.from({ length: ZONE_SEAT_COUNT[zone.id] }, () => zone.id),
+).map((zoneId, i) => ({ number: i + 1, zoneId, booked: INITIALLY_BOOKED.has(i + 1) }));
+
+export const MIN_SESSION_HOURS = 1;
+export const MAX_SESSION_HOURS = 8;
+export const SESSION_STEP_HOURS = 0.5;
+
+/** Allowed session lengths: 1 to 8 hours in 30 minute steps. */
+export const SESSION_DURATIONS: number[] = Array.from(
+  { length: (MAX_SESSION_HOURS - MIN_SESSION_HOURS) / SESSION_STEP_HOURS + 1 },
+  (_, i) => MIN_SESSION_HOURS + i * SESSION_STEP_HOURS,
+);
+
+const DAY_MINUTES = 24 * 60;
+
+/** End of a session as minutes after midnight, plus whether it runs into the next day. */
+export function sessionEnd(startMinutes: number, hours: number): { minutes: number; nextDay: boolean } {
+  const end = startMinutes + Math.round(hours * 60);
+  return { minutes: end % DAY_MINUTES, nextDay: end >= DAY_MINUTES };
+}
+
+/** Minutes after midnight -> "6:30 PM". */
+export function formatTime(minutes: number): string {
+  const h24 = Math.floor(minutes / 60) % 24;
+  const m = minutes % 60;
+  return `${h24 % 12 || 12}:${String(m).padStart(2, "0")} ${h24 >= 12 ? "PM" : "AM"}`;
+}
+
+/** 2.5 -> "2 h 30 min". */
+export function formatDuration(hours: number): string {
+  const whole = Math.floor(hours);
+  return hours % 1 ? `${whole} h 30 min` : `${whole} h`;
+}

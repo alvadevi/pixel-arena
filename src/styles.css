@@ -34,6 +34,7 @@
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --color-neon: var(--neon);
   --color-neon-foreground: var(--neon-foreground);
+  --color-success: var(--success);
   --color-surface: var(--surface);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -92,6 +93,7 @@
   --primary-foreground: oklch(0.99 0 0);
   --neon: oklch(0.86 0.15 200);
   --neon-foreground: oklch(0.14 0.03 240);
+  --success: oklch(0.82 0.21 150);
   --secondary: oklch(0.22 0.04 285);
   --secondary-foreground: oklch(0.96 0.01 285);
   --muted: oklch(0.2 0.03 285);

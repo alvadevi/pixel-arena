@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Clock, Mail, MapPin, Menu as MenuIcon, Phone, X } from "lucide-react";
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import galleryCity from "@/assets/gallery-city.jpg";
 import galleryController from "@/assets/gallery-controller.jpg";
@@ -10,10 +10,9 @@ import galleryRig from "@/assets/gallery-rig.jpg";
 import gallerySquad from "@/assets/gallery-squad.jpg";
 import heroArt from "@/assets/hero-neon.jpg";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { SeatBooking } from "@/components/SeatBooking";
 import { installAnchorScroll } from "@/lib/anchor-scroll";
-import { PACKAGES, ZONES, formatPrice, packagePrice, visitPrice, type ZoneId } from "@/lib/club";
+import { PACKAGES, ZONES, formatPrice, packagePrice } from "@/lib/club";
 import { cn } from "@/lib/utils";
 
 const TITLE = "Pixel Arena — 24/7 Gaming Computer Club";
@@ -82,8 +81,6 @@ const MENU = [
     ],
   },
 ];
-
-const HOUR_OPTIONS = [1, 2, 3, 4, 5, 8];
 
 function Index() {
   useEffect(() => installAnchorScroll(), []);
@@ -375,106 +372,22 @@ function Prices() {
   );
 }
 
-const fieldClass =
-  "h-11 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground outline-none transition-shadow focus-visible:glow-cyan";
-
 function Booking() {
-  const [zoneId, setZoneId] = useState<ZoneId>("premium");
-  const [hours, setHours] = useState(3);
-  const [sent, setSent] = useState<{ name: string; date: string; time: string } | null>(null);
-
-  const zone = ZONES.find((z) => z.id === zoneId) ?? ZONES[0];
-  const total = zone ? visitPrice(zone, hours) : 0;
-
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    setSent({
-      name: String(data.get("name") ?? ""),
-      date: String(data.get("date") ?? ""),
-      time: String(data.get("time") ?? ""),
-    });
-  }
-
   return (
-    <Section id="book" eyebrow="Book a Seat" title="Lock in your spot" className="bg-grid">
-      <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
-        {sent ? (
-          <div className="flex flex-col items-start justify-center rounded-2xl border bg-card p-8 glow-cyan">
-            <span className="grid size-12 place-items-center rounded-full bg-neon text-neon-foreground">
-              <Check className="size-6" />
-            </span>
-            <h3 className="mt-5 font-display text-2xl font-bold uppercase">Seat requested</h3>
-            <p className="mt-2 text-muted-foreground">
-              Thanks, {sent.name}. {zone?.name} zone, {hours} {hours === 1 ? "hour" : "hours"} on{" "}
-              {sent.date} at {sent.time} — {formatPrice(total)} to pay at the desk.
-            </p>
-            <Button variant="neonOutline" className="mt-6 h-11" onClick={() => setSent(null)}>
-              Book another
-            </Button>
-          </div>
-        ) : (
-          <form onSubmit={onSubmit} className="grid gap-5 rounded-2xl border border-border bg-card p-6 sm:grid-cols-2 sm:p-8">
-            <div className="grid gap-2">
-              <Label htmlFor="book-name">Name</Label>
-              <Input id="book-name" name="name" required maxLength={80} placeholder="Player One" className={fieldClass} />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="book-phone">Phone</Label>
-              <Input id="book-phone" name="phone" type="tel" required maxLength={30} placeholder="+1 555 010 2424" className={fieldClass} />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="book-zone">Zone</Label>
-              <select id="book-zone" value={zoneId} onChange={(e) => setZoneId(e.target.value as ZoneId)} className={fieldClass}>
-                {ZONES.map((z) => (
-                  <option key={z.id} value={z.id}>
-                    {z.name} — {formatPrice(z.hourly)}/hour
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="book-hours">How long</Label>
-              <select id="book-hours" value={hours} onChange={(e) => setHours(Number(e.target.value))} className={fieldClass}>
-                {HOUR_OPTIONS.map((h) => (
-                  <option key={h} value={h}>
-                    {h === 8 ? "All-night (8 hours)" : `${h} ${h === 1 ? "hour" : "hours"}`}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="book-date">Date</Label>
-              <Input id="book-date" name="date" type="date" required className={fieldClass} />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="book-time">Start time</Label>
-              <Input id="book-time" name="time" type="time" required className={fieldClass} />
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5 sm:col-span-2">
-              <p className="text-sm text-muted-foreground">
-                Estimated total
-                <span className="ml-3 font-display text-2xl font-bold text-neon">{formatPrice(total)}</span>
-              </p>
-              <Button type="submit" variant="neon" size="xl">
-                Book a Seat
-              </Button>
-            </div>
-          </form>
-        )}
-        <ul className="grid content-start gap-4 text-sm">
-          {[
-            ["No deposit", "Pay at the desk when you arrive."],
-            ["Seat held 15 minutes", "Running late? Call us and we'll keep it."],
-            ["Packages applied automatically", "3, 5 and 8 hour visits get the deal price."],
-          ].map(([title, text]) => (
-            <li key={title} className="rounded-xl border border-border bg-card/70 p-5">
-              <p className="font-display text-sm font-bold uppercase tracking-wide">{title}</p>
-              <p className="mt-1 text-muted-foreground">{text}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <Section id="book" eyebrow="Book a Seat" title="Pick your seat" className="bg-grid">
+      <SeatBooking />
+      <ul className="mt-8 grid gap-4 text-sm md:grid-cols-3">
+        {[
+          ["No deposit", "Pay at the desk when you arrive."],
+          ["Seat held 15 minutes", "Running late? Call us and we'll keep it."],
+          ["Packages applied automatically", "3, 5 and 8 hour visits get the deal price."],
+        ].map(([title, text]) => (
+          <li key={title} className="rounded-xl border border-border bg-card/70 p-5">
+            <p className="font-display text-sm font-bold uppercase tracking-wide">{title}</p>
+            <p className="mt-1 text-muted-foreground">{text}</p>
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }
