@@ -187,14 +187,14 @@ function Hero() {
       <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-background to-transparent" />
       <div
         aria-hidden
-        className="float-slow pointer-events-none absolute right-[3%] top-1/2 -z-10 -mt-48 hidden w-96 md:block xl:right-[8%] xl:w-[28rem]"
+        className="float-slow pointer-events-none absolute right-2 top-1/2 -z-10 -mt-36 hidden w-72 mix-blend-screen lg:block xl:right-[6%] xl:-mt-52 xl:w-[26rem]"
       >
         <img
           src={decoHeadset}
           alt=""
           width={640}
           height={640}
-          className="size-full opacity-90 mix-blend-screen"
+          className="size-full opacity-90"
         />
       </div>
       <div className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-6xl flex-col justify-center px-4 py-20 sm:px-6">

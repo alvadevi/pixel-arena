@@ -35,3 +35,4 @@ use the editor.
 - The site is dark-only; colors, glows and fonts are tokens/utilities in `src/styles.css`. Why: keeps the neon look consistent.
 - Section ids (`home`, `pcs`, `prices`, `book`, `menu`, `hours`, `contact`) are navigation targets and must be unique; form field ids are prefixed (`book-*`, `contact-*`). Why: a duplicate id sends a menu link to the wrong place.
 - In-page link scrolling offset and post-scroll correction live in `src/lib/anchor-scroll.ts`. Why: one place handles the sticky header height.
+- Scroll-in animation is driven by `data-reveal` attributes handled in `src/lib/scroll-reveal.ts`; decorative art is `aria-hidden`, lazy-loaded, in fixed-height bands, and animates only opacity/transform. Why: content stays visible without JS or with reduced motion, and decoration never shifts layout or anchor targets.
